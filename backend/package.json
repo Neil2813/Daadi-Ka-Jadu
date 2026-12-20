@@ -1,0 +1,37 @@
+{
+  "name": "family-recipe-book-backend",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env --env-file-if-exists=.env.local src/index.ts",
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env --env-file-if-exists=.env.local dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "smoke:app": "tsx tests/smoke/run.ts",
+    "smoke:local": "node tests/smoke/with-server.mjs",
+    "check:quantities:live": "tsx --env-file-if-exists=.env --env-file-if-exists=.env.local tests/live-check/vague-quantities.ts",
+    "smoke": "tsx --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/smoke-apis.ts",
+    "seed": "tsx --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/seed-memos.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.750.0",
+    "@aws-sdk/client-s3": "^3.750.0",
+    "@aws-sdk/lib-dynamodb": "^3.750.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mongoose": "^9.10.4",
+    "multer": "^2.0.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^20",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}
+
